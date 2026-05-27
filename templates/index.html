@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Stock Predictor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.75),
+            rgba(0,0,0,0.85)),
+
+            url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070');
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+
+            color:white;
+
+            padding:40px;
+
+            transition:0.4s;
+        }
+
+        .light-mode{
+
+            background:white !important;
+            color:black !important;
+        }
+
+        .main-container{
+
+            max-width:1300px;
+            margin:auto;
+        }
+
+        .hero{
+
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .hero h1{
+
+            font-size:70px;
+            font-weight:700;
+
+            line-height:1.1;
+        }
+
+        .hero span{
+
+            color:#00ffcc;
+        }
+
+        .hero p{
+
+            margin-top:20px;
+            font-size:22px;
+            color:#d1d1d1;
+        }
+
+        .search-box{
+
+            margin-top:40px;
+
+            display:flex;
+            justify-content:center;
+            gap:15px;
+
+            flex-wrap:wrap;
+        }
+
+        .search-box input{
+
+            width:500px;
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:15px;
+
+            font-size:18px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:white;
+
+            backdrop-filter:blur(10px);
+
+            outline:none;
+        }
+
+        .search-box button{
+
+            padding:18px 35px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:#00ffcc;
+
+            color:black;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .search-box button:hover{
+
+            transform:scale(1.05);
+
+            background:white;
+        }
+
+        .theme-btn{
+
+            margin-top:20px;
+
+            padding:12px 25px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#00ffcc;
+
+            color:black;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .theme-btn:hover{
+
+            transform:scale(1.05);
+        }
+
+        .dashboard{
+
+            margin-top:50px;
+
+            display:grid;
+
+            grid-template-columns:350px 1fr;
+
+            gap:30px;
+        }
+
+        .card{
+
+            background:rgba(255,255,255,0.06);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            backdrop-filter:blur(15px);
+
+            border-radius:25px;
+
+            padding:25px;
+
+            box-shadow:0px 0px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo{
+
+            width:120px;
+            height:120px;
+
+            border-radius:20px;
+
+            background:white;
+
+            padding:15px;
+
+            object-fit:contain;
+
+            margin-bottom:20px;
+        }
+
+        .company-name{
+
+            font-size:35px;
+            font-weight:600;
+        }
+
+        .price{
+
+            margin-top:15px;
+
+            font-size:40px;
+            font-weight:700;
+
+            color:#00ffcc;
+        }
+
+        .recommend{
+
+            margin-top:20px;
+
+            font-size:28px;
+            font-weight:600;
+        }
+
+        .prediction-box{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            margin-top:20px;
+
+            gap:20px;
+
+            flex-wrap:wrap;
+        }
+
+        .mini-card{
+
+            flex:1;
+
+            background:rgba(255,255,255,0.05);
+
+            padding:20px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            min-width:180px;
+        }
+
+        .mini-card h2{
+
+            color:#00ffcc;
+
+            margin-top:10px;
+        }
+
+        .graph-container{
+
+            margin-top:20px;
+
+            border-radius:20px;
+
+            overflow:hidden;
+        }
+
+        .footer{
+
+            margin-top:40px;
+
+            text-align:center;
+
+            color:#bdbdbd;
+        }
+
+        @media(max-width:900px){
+
+            .dashboard{
+
+                grid-template-columns:1fr;
+            }
+
+            .hero h1{
+
+                font-size:45px;
+            }
+
+            .search-box input{
+
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body id="body">
+
+<div class="main-container">
+
+    <div class="hero">
+
+        <h1>
+
+            Predict Smarter.<br>
+
+            <span>Invest Better.</span>
+
+        </h1>
+
+        <p>
+
+            AI Powered Stock Price Prediction System
+
+        </p>
+
+        <form method="POST">
+
+            <div class="search-box">
+
+                <input
+                type="text"
+                name="ticker"
+                placeholder="Enter Stock Ticker (AAPL, TSLA, TCS.NS)"
+                required>
+
+                <button type="submit">
+
+                    Predict
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <button onclick="toggleTheme()" class="theme-btn">
+
+            Toggle Theme 🌙
+
+        </button>
+
+    </div>
+
+    {% if prediction %}
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <img src="{{ logo }}" class="logo">
+
+            <div class="company-name">
+
+                {{ ticker }}
+
+            </div>
+
+            <div class="price">
+
+                ${{ current_price }}
+
+            </div>
+
+            <div class="recommend">
+
+                {{ recommendation }}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h1>
+
+                Stock Prediction Dashboard
+
+            </h1>
+
+            <div class="prediction-box">
+
+                <div class="mini-card">
+
+                    <p>Current Price</p>
+
+                    <h2>
+
+                        ${{ current_price }}
+
+                    </h2>
+
+                </div>
+
+                <div class="mini-card">
+
+                    <p>Predicted Price</p>
+
+                    <h2>
+
+                        ${{ prediction }}
+
+                    </h2>
+
+                </div>
+
+                <div class="mini-card">
+
+                    <p>Accuracy</p>
+
+                    <h2>
+
+                        {{ accuracy }}%
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="graph-container">
+
+                {{ graph_html|safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+
+        Smart Stock Prediction System using AI & Machine Learning
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleTheme(){
+
+    document.body.classList.toggle("light-mode");
+}
+
+</script>
+
+</body>
+</html>
